@@ -24,9 +24,9 @@ antigen bundle z
 # node
 antigen bundle node
 antigen bundle npm
-export NVM_LAZY_LOAD=true
-antigen bundle lukechilds/zsh-nvm
-antigen bundle Sparragus/zsh-auto-nvm-use
+
+zstyle ':omz:plugins:nvm' lazy yes
+antigen bundle nvm
 
 # python
 antigen bundle pip
@@ -57,6 +57,13 @@ antigen theme robbyrussell
 # Tell antigen that you're done.
 antigen apply
 
+# Show hostname in prompt when logged in remotely, or inside herdr (whose panes
+# may be viewed from another machine via `herdr --remote`, but don't inherit SSH vars
+# when the herdr server was started locally)
+if [[ -n "$SSH_CONNECTION" || -n "$SSH_CLIENT" || -n "$SSH_TTY" || -n "$HERDR_ENV" ]]; then
+  PROMPT="%{$fg_bold[yellow]%}%m%{$reset_color%} $PROMPT"
+fi
+
 # PATH
 [ -d "/usr/local/sbin" ] && export PATH="/usr/local/sbin:$PATH"
 
@@ -66,15 +73,7 @@ antigen apply
 # ZSH autosuggestions
 [ -s "/usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && source "/usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
-# NVM
-export NVM_DIR="$(realpath $HOME/.nvm)"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
 # ALIASES AND FUNCTIONS
-
-alias m="cd ~/metabase/metabase"
-alias mm="~/metabase/metabase-branch/metabase-branch"
 
 alias httpserver="sudo python -m SimpleHTTPServer 80"
 alias smtpserver="sudo python -m smtpd -n -c DebuggingServer localhost:25"
